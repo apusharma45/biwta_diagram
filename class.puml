@@ -1,0 +1,125 @@
+@startuml
+class RiverReport {
+  -reportId: String
+  -riverName: String
+  -depth: Float
+  -isShallow: Boolean
+  -reportDate: Date
+  +checkDepth(): Boolean
+  +getReportDetails(): String
+}
+
+class Project {
+  -projectId: String
+  -projectName: String
+  -status: String
+  -startDate: Date
+  -endDate: Date
+  +createPlan(): void
+  +assignTasks(): void
+  +closeProject(): void
+}
+
+class Task {
+  -taskId: String
+  -taskType: String
+  -assignedTo: String
+  -status: String
+  +execute(): void
+  +updateStatus(): void
+}
+
+class ProgressReport {
+  -reportId: String
+  -taskId: String
+  -progress: String
+  -submittedBy: String
+  -submissionDate: Date
+  +submitReport(): void
+  +getProgress(): String
+}
+
+class OfficeStaff {
+  -staffId: String
+  -name: String
+  -department: String
+  +receiveReports(): void
+  +decideDredging(): Boolean
+  +verifyReports(): void
+  +updateDatabase(): void
+}
+
+class FieldTeam {
+  -teamId: String
+  -teamSize: Integer
+  -equipment: String
+  +mobilize(): void
+  +measureDepth(): Float
+  +sendProgressReport(): void
+}
+
+class RiversAndPorts {
+  -departmentId: String
+  -resources: String
+  +performDredging(): void
+  +installNavigationAids(): void
+  +conductSpecializedDredging(): void
+}
+
+class PrivateContractor {
+  -contractorId: String
+  -companyName: String
+  -specialization: String
+  +reviewInstructions(): void
+  +deployEquipment(): void
+  +sendReport(): void
+}
+
+class DredgingOperation {
+  -operationId: String
+  -operationType: String
+  -location: String
+  -duration: Integer
+  +startOperation(): void
+  +completeOperation(): void
+}
+
+class NavigationAid {
+  -aidId: String
+  -aidType: String
+  -location: String
+  +install(): void
+  +maintain(): void
+}
+
+class Equipment {
+  -equipmentId: String
+  -equipmentType: String
+  -condition: String
+  +deploy(): void
+  +operate(): void
+}
+
+class Database {
+  -connectionString: String
+  +storeRecord(): void
+  +retrieveRecord(): Object
+  +updateRecord(): void
+}
+
+' Relationships
+OfficeStaff "1" --> "0..*" RiverReport : receives
+OfficeStaff "1" --> "0..*" Project : manages
+Project "1" --> "1..*" Task : contains
+FieldTeam "1" --> "0..*" Task : performs
+PrivateContractor "1" --> "0..*" Task : performs
+RiversAndPorts "1" --> "0..*" DredgingOperation : executes
+Task "1" --> "0..*" ProgressReport : generates
+FieldTeam "1" --> "0..*" ProgressReport : submits
+PrivateContractor "1" --> "0..*" ProgressReport : submits
+RiversAndPorts "1" --> "0..*" NavigationAid : installs
+PrivateContractor "1" --> "0..*" Equipment : uses
+Project "1" --> "1" Database : stores_in
+ProgressReport "1" --> "1" Database : saved_to
+
+@enduml

@@ -1,0 +1,44 @@
+@startuml
+actor "Office Staff" as Office
+participant "Field Team" as Field
+entity "Rivers & Ports" as Rivers
+boundary "Private Contractors" as Contractors
+database "Database" as DB
+
+== River Report Assessment ==
+Office -> Office: Receive river reports
+alt River shallow?
+    Office -> Office: Decide dredging needed
+    Office -> Office: Prepare project plan
+    
+    == Task Assignment ==
+    Office -> Field: Assign tasks to Field Team
+    Office -> Contractors: Share instructions with Contractors
+    
+    == Parallel River Operations ==
+    par
+        Field -> Field: Mobilize field team
+        Field -> Field: Measure river depth
+        Field -> Rivers: Request dredging and maintenance
+        Rivers -> Rivers: Perform dredging and maintenance
+        Rivers -> Rivers: Install navigation aids
+        Field -> Office: Send progress report to Office
+    else
+        Contractors -> Contractors: Review instructions
+        Contractors -> Contractors: Deploy contractor equipment
+        Contractors -> Rivers: Request specialized dredging
+        Rivers -> Rivers: Conduct specialized dredging
+        Contractors -> Office: Send contractor report to Office
+    end par
+    
+    == Project Completion ==
+    Office -> Office: Verify field and contractor reports
+    Office -> DB: Update project records (database)
+    Office -> Office: Prepare final report
+    Office -> Office: Close project
+    
+else River not shallow
+    Office -> DB: File report - No action needed
+end
+
+@enduml

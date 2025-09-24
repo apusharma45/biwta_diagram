@@ -1,0 +1,40 @@
+@startuml
+|Office Staff|
+start
+:Receive river reports;
+if (River shallow?) then (yes)
+  :Decide dredging needed;
+  :Prepare project plan;
+  :Assign tasks to Field Team;
+  :Share instructions with Contractors;
+else (no)
+  :File report - No action needed;
+  stop
+endif
+
+fork
+  |Field Team|
+  :Mobilize field team;
+  :Measure river depth;
+  |Rivers & Ports|
+  :Perform dredging and maintenance;
+  :Install navigation aids;
+  |Field Team|
+  :Send progress report to Office;
+fork again
+  |Private Contractors|
+  :Review instructions;
+  :Deploy contractor equipment;
+  |Rivers & Ports|
+  :Conduct specialized dredging;
+  |Private Contractors|
+  :Send contractor report to Office;
+end fork
+
+|Office Staff|
+:Verify field and contractor reports;
+:Update project records (database);
+:Prepare final report;
+:Close project;
+stop
+@enduml
